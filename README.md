@@ -15,7 +15,7 @@ A **MISP cookbook** for threat-intelligence sharing platform, localhost-only dep
 
 ## Repository role and status
 
-**Status:** Active, public — seeding. Pattern passes land in follow-up work from fleet-verified setups; the tables below list what is planned, not what is already written.
+**Status:** Active, public — first pattern pass landed. The offline pattern below is runnable; live-tool passes remain planned.
 
 **What this repository is:** MISP patterns — see the table below.
 
@@ -29,34 +29,41 @@ Threat-intelligence teams who share indicators privately.
 
 ## Prerequisites
 
+None of the items below are required for the offline pattern; they apply to live-tool passes.
+
 - MISP via Docker on a private host
 - Five secret environment variables, kept out of repos
 - A browser on the host for the UI passes
 
-## Patterns (planned)
+## Patterns
 
-**Nothing below exists yet.**
+One offline pattern is runnable now. It uses bundled fixture data; no credentials, network calls, or upstream binaries are required.
 
-| # | Example | What it will demonstrate |
-|---|---------|--------------------------|
-| 01 | `01-docker-deploy` | Deploying MISP with all five secrets set |
-| 02 | `02-nginx-auth-patch` | Re-applying the Authorization-header patch after pulls |
-| 03 | `03-feed-ingest` | Ingesting feeds into events and attributes |
-| 04 | `04-localhost-only` | Keeping the deployment private: bindings and firewall scope |
+| # | Example | What it demonstrates | Status |
+|---|---------|----------------------|--------|
+| 01 | `examples/pattern.py` | Extract domain indicators from a MISP event fixture. | Runnable offline with bundled fixture |
+| 02+ | planned live-tool passes | Documented in the original roadmap notes | Not written |
 
 ## Repository layout
 
 ```text
 misp-cookbook/
-├── examples/          # pattern passes, landing in follow-up work
+├── examples/          # runnable offline pattern
+├── tests/             # stdlib unittest checks
 ├── README.md
 └── LICENSE
 ```
 
-## Roadmap
+## Verification
 
-- First pattern pass: the first two table rows
-- Second pass: the remaining rows, from fleet-verified setups
+Run from the repository root:
+
+```bash
+python examples/pattern.py
+python -m unittest discover -s tests
+```
+
+The pattern contains original MIT code only; the upstream tool keeps its own license and is not bundled here.
 
 ## Contributing
 
