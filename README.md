@@ -31,6 +31,8 @@ Threat-intelligence teams who share indicators privately.
 
 See [docs/installation.md](docs/installation.md) for software setup, platform prerequisites, and verification boundaries.
 
+For the defensive operating pattern, see [Threat-intelligence sharing governance with MISP](docs/threat-intel-sharing-governance.md).
+
 ## Prerequisites
 
 None of the items below are required for the offline pattern; they apply to live-tool passes.
